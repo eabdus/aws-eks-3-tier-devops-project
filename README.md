@@ -1,27 +1,27 @@
 # blogger test
 
-## Install Sealed-secret controller
+## A.Install Sealed-secret controller
 ```
 helm repo add sealed-secrets https://bitnami.github.io/sealed-secrets
 helm repo update sealed-secrets
 helm install sealed-secrets-controller sealed-secrets/sealed-secrets --namespace kube-system
 ```
 
-## Install Kubeseal CLI
+## B.Install Kubeseal CLI
 ```
 KUBESEAL_VERSION='0.41.2'  
 curl -OL "https://github.com/bitnami-labs/sealed-secrets/releases/download/v${KUBESEAL_VERSION:?}/kubeseal-${KUBESEAL_VERSION:?}-linux-amd64.tar.gz"
 tar -xvzf kubeseal-${KUBESEAL_VERSION:?}-linux-amd64.tar.gz kubeseal
 sudo install -m 755 kubeseal /usr/local/bin/kubeseal
 ```
-## Create account mongodb atlas (link: https://www.mongodb.com/)
+## C.Create account mongodb atlas (link: https://www.mongodb.com/)
 1. Create account
 2. Choose free plan
 3. Save "user and "password" and "URL" that will be use to connection on secret kubernetes
 4. Create databases
 5. Go to "Network Access" menu and add IP to database access
 
-## Setup Jenkins
+## D.Setup Jenkins
 ### 1. Installing jenkins
 #### Update repositories linux & install OpenJDK21
 ```
@@ -46,7 +46,8 @@ sudo apt install jenkins
 sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 ```
 2. Access jenkins
-- Open http://your-public-ip:8080
+- Open http://your-public-ip:8080 on browser
 - Enter admin password
 - Install suggested plugins
 - Create admin user
+3. 
