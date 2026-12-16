@@ -19,4 +19,5 @@ sudo install -m 755 kubeseal /usr/local/bin/kubeseal
 2. Choose free plan
 3. Save "user and "password"
 4. Create databases
-5. Copy URL that will be use to connection on secret kubernetes
+5. Copy "URL" that will be use to connection on secret kubernetes
+6. Go to "Network Access" menu and add IP to database access
