@@ -14,3 +14,9 @@ curl -OL "https://github.com/bitnami-labs/sealed-secrets/releases/download/v${KU
 tar -xvzf kubeseal-${KUBESEAL_VERSION:?}-linux-amd64.tar.gz kubeseal
 sudo install -m 755 kubeseal /usr/local/bin/kubeseal
 ```
+### Create account mongodb atlas (link: https://www.mongodb.com/)
+1. Create account
+2. Choose free plan
+3. Save "user and "password"
+4. Create databases
+5. Copy URL that will be use to connection on secret kubernetes
