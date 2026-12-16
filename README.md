@@ -1,4 +1,4 @@
-<h1>blogger test</h1>
+# blogger test
 
 ## Install Sealed-secret controller
 ```
@@ -21,8 +21,8 @@ sudo install -m 755 kubeseal /usr/local/bin/kubeseal
 4. Create databases
 5. Go to "Network Access" menu and add IP to database access
 
-## Install jenkins & install plugins
-### 1. Install jenkins
+## Setup Jenkins
+### 1. Installing jenkins
 #### Update repositories linux & install OpenJDK21
 ```
 sudo apt update
@@ -40,3 +40,13 @@ echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc]" \
 sudo apt update
 sudo apt install jenkins
 ```
+#### Initial setup jenkins
+1. Get admin password
+```
+sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+```
+2. Access jenkins
+- Open http://your-public-ip:8080
+- Enter admin password
+- Install suggested plugins
+- Create admin user
