@@ -10,9 +10,6 @@ override.tf.json
 *_override.tf
 *_override.tf.json
 
-# Terraform lock file
-# Jangan abaikan .terraform.lock.hcl
-
 # Sensitive files
 .env
 *.pem
