@@ -1,6 +1,6 @@
 <h1>blogger test</h1>
 
-#### Install Sealed-secret controller
+### Install Sealed-secret controller
 ```
 helm repo add sealed-secrets https://bitnami.github.io/sealed-secrets
 helm repo update sealed-secrets
@@ -17,7 +17,26 @@ sudo install -m 755 kubeseal /usr/local/bin/kubeseal
 ### Create account mongodb atlas (link: https://www.mongodb.com/)
 1. Create account
 2. Choose free plan
-3. Save "user and "password"
+3. Save "user and "password" and "URL" that will be use to connection on secret kubernetes
 4. Create databases
-5. Copy "URL" that will be use to connection on secret kubernetes
-6. Go to "Network Access" menu and add IP to database access
+5. Go to "Network Access" menu and add IP to database access
+
+### Install jenkins & install plugins
+## 1. Install jenkins
+# Update repositories linux & install OpenJDK21
+```
+sudo apt update
+sudo apt install fontconfig openjdk-21-jre
+java -version
+```
+Note : if you use another linux debian based or operating systems, you can check documentation for the instalation (https://www.jenkins.io/doc/book/installing/)
+# Install jenkins
+```
+sudo wget -O /etc/apt/keyrings/jenkins-keyring.asc \
+  https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
+echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc]" \
+  https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
+  /etc/apt/sources.list.d/jenkins.list > /dev/null
+sudo apt update
+sudo apt install jenkins
+```
