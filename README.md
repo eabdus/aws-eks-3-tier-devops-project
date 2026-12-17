@@ -3,7 +3,7 @@
 ## AWS CLI configuration
 - Create IAM with pollicy "AdministratorAccess"
 - Create access keys and save
-- Login CLI with command
+- Login aws CLI with command
 ```
 aws configure
 ```
@@ -16,6 +16,14 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashi
 sudo apt update && sudo apt install terraform
 ```
 Note : above use it for ubuntu, if you use different operating system, you can check the documentation for instalation (https://developer.hashicorp.com/terraform/install)
+- verify installation
+```
+terraform -v
+``` 
+- Initialize Installation
+```
+terraform init
+```
 ## Install Sealed-secret controller
 ```
 helm repo add sealed-secrets https://bitnami.github.io/sealed-secrets
