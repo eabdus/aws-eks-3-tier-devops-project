@@ -1,7 +1,15 @@
 # blogger test
 
+## AWS CLI configuration
+- Create IAM with pollicy "AdministratorAccess"
+- Create access keys and save
+- Login CLI with command
+```
+aws configure
+```
 
 ## Terraform install & configuration
+
 ```
 wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
