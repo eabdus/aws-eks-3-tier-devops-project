@@ -1,27 +1,27 @@
 # blogger test
 
-## A.Install Sealed-secret controller
+## Install Sealed-secret controller
 ```
 helm repo add sealed-secrets https://bitnami.github.io/sealed-secrets
 helm repo update sealed-secrets
 helm install sealed-secrets-controller sealed-secrets/sealed-secrets --namespace kube-system
 ```
 
-## B.Install Kubeseal CLI
+## Install Kubeseal CLI
 ```
 KUBESEAL_VERSION='0.41.2'  
 curl -OL "https://github.com/bitnami-labs/sealed-secrets/releases/download/v${KUBESEAL_VERSION:?}/kubeseal-${KUBESEAL_VERSION:?}-linux-amd64.tar.gz"
 tar -xvzf kubeseal-${KUBESEAL_VERSION:?}-linux-amd64.tar.gz kubeseal
 sudo install -m 755 kubeseal /usr/local/bin/kubeseal
 ```
-## C.Create account mongodb atlas (link: https://www.mongodb.com/)
+## Create account mongodb atlas (link: https://www.mongodb.com/)
 1. Create account
 2. Choose free plan
 3. Save "user and "password" and "URL" that will be use to connection on secret kubernetes
 4. Create databases
 5. Go to "Network Access" menu and add IP to database access
 
-## D.Setup Jenkins
+## Jenkins setup
 ### 1. Installing jenkins
 #### Update repositories linux & install OpenJDK21
 ```
@@ -50,4 +50,26 @@ sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 - Enter admin password
 - Install suggested plugins
 - Create admin user
-3. 
+3. Jenkins plugin necessary
+4. Jenkins add secret
+5. Jenkins pipeline setup
+
+
+## ArgoCD setup
+1. Create namespace and install argocd
+```
+kubectl create namespace argocd
+kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+
+```
+2. Change service type to accessible with Loadbalancer
+```
+kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "LoadBalancer"}}'
+```
+3. Access argocd
+User : admin
+- Get password
+``
+kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d; echo
+``
+## Setup Slack
