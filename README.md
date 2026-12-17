@@ -21,7 +21,7 @@ sudo install -m 755 kubeseal /usr/local/bin/kubeseal
 4. Create databases
 5. Go to "Network Access" menu and add IP to database access
 
-## Install and configuration jenkins
+## Jenkins install and configuration
 #### Update repositories linux & install OpenJDK21
 ```
 sudo apt update
