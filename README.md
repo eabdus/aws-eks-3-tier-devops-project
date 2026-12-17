@@ -1,6 +1,6 @@
 # blogger test
 
-## AWS CLI configuration
+## 1.AWS CLI configuration
 - Create IAM with pollicy "AdministratorAccess"
 - Create access keys and save
 - Login aws CLI with command
@@ -8,7 +8,7 @@
 aws configure
 ```
 
-## Terraform install & configuration
+## 2.Terraform install & configuration
 
 ```
 wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
@@ -24,28 +24,29 @@ terraform -v
 ```
 terraform init
 ```
-## Install Sealed-secret controller
+## Install Kubernetes
+# Install Sealed-secret controller
 ```
 helm repo add sealed-secrets https://bitnami.github.io/sealed-secrets
 helm repo update sealed-secrets
 helm install sealed-secrets-controller sealed-secrets/sealed-secrets --namespace kube-system
 ```
 
-## Install Kubeseal CLI
+# Install Kubeseal CLI
 ```
 KUBESEAL_VERSION='0.41.2'  
 curl -OL "https://github.com/bitnami-labs/sealed-secrets/releases/download/v${KUBESEAL_VERSION:?}/kubeseal-${KUBESEAL_VERSION:?}-linux-amd64.tar.gz"
 tar -xvzf kubeseal-${KUBESEAL_VERSION:?}-linux-amd64.tar.gz kubeseal
 sudo install -m 755 kubeseal /usr/local/bin/kubeseal
 ```
-## Create account mongodb atlas (link: https://www.mongodb.com/)
+## 3.Create account mongodb atlas (link: https://www.mongodb.com/)
 1. Create account
 2. Choose free plan
 3. Save "user and "password" and "URL" that will be use to connection on secret kubernetes
 4. Create databases
 5. Go to "Network Access" menu and add IP to database access
 
-## Jenkins install and configuration
+## 4.Jenkins install and configuration
 #### Update repositories linux & install OpenJDK21
 ```
 sudo apt update
@@ -78,7 +79,7 @@ sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 5. Jenkins pipeline setup
 
 
-## ArgoCD setup
+## 5.ArgoCD setup
 1. Create namespace and install argocd
 ```
 kubectl create namespace argocd
@@ -95,4 +96,4 @@ kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "LoadBalancer"}}
 ```
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d; echo
 ```
-## Setup Slack
+## 6.Setup Slack
