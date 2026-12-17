@@ -21,8 +21,7 @@ sudo install -m 755 kubeseal /usr/local/bin/kubeseal
 4. Create databases
 5. Go to "Network Access" menu and add IP to database access
 
-## Jenkins setup
-### 1. Installing jenkins
+## Install and configuration jenkins
 #### Update repositories linux & install OpenJDK21
 ```
 sudo apt update
@@ -67,9 +66,9 @@ kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubuse
 kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "LoadBalancer"}}'
 ```
 3. Access argocd
-User : admin
+- User : admin
 - Get password
-``
+```
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d; echo
-``
+```
 ## Setup Slack
