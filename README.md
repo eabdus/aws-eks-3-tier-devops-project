@@ -24,7 +24,7 @@ terraform -v
 ```
 terraform init
 ```
-## Install Kubernetes
+## 3.Install Kubernetes
 ### Install Sealed-secret controller
 ```
 helm repo add sealed-secrets https://bitnami.github.io/sealed-secrets
@@ -39,14 +39,14 @@ curl -OL "https://github.com/bitnami-labs/sealed-secrets/releases/download/v${KU
 tar -xvzf kubeseal-${KUBESEAL_VERSION:?}-linux-amd64.tar.gz kubeseal
 sudo install -m 755 kubeseal /usr/local/bin/kubeseal
 ```
-## 3.Create account mongodb atlas (link: https://www.mongodb.com/)
+## 4.Create account mongodb atlas (link: https://www.mongodb.com/)
 a. Create account
 b. Choose free plan
 c. Save "user and "password" and "URL" that will be use to connection on secret kubernetes
 d. Create databases
 e. Go to "Network Access" menu and add IP to database access
 
-## 4.Jenkins install and configuration
+## 5.Jenkins install and configuration
 #### Update repositories linux & install OpenJDK21
 ```
 sudo apt update
@@ -79,7 +79,7 @@ sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 5. Jenkins pipeline setup
 
 
-## 5.ArgoCD setup
+## 6.ArgoCD setup
 a. Create namespace and install argocd
 ```
 kubectl create namespace argocd
@@ -96,4 +96,4 @@ c. Access argocd
 ```
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d; echo
 ```
-## 6.Setup Slack
+## 7.Setup Slack
