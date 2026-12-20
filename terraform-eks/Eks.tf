@@ -25,6 +25,9 @@ module "eks" {
     }
   }
 
+  #Adds the current caller identity as an administrator via cluster acces entry
+  enable_cluster_creator_admin_permissions = true
+
   # EKS Managed Node Group(s)
   eks_managed_node_groups = {
     node_group = {
